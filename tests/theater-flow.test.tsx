@@ -3,6 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { TheaterApp } from "../app/theater/TheaterApp";
 
+async function openFirstRightsScreen(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("button", { name: "극장 안내 보기" }));
+  await user.click(screen.getByRole("button", { name: "첫 장면 보기" }));
+  await user.click(screen.getByRole("button", { name: "다음 그림" }));
+  await user.click(screen.getByRole("button", { name: "지켜져야 할 것 보기" }));
+}
+
 describe("내 권리 선택 극장 흐름", () => {
   it("시작 안내에서 실제 경험을 묻지 않고 활동을 시작한다", async () => {
     const user = userEvent.setup();
@@ -67,6 +74,31 @@ describe("내 권리 선택 극장 흐름", () => {
 
     await user.click(screen.getByRole("button", { name: "극장 안내 보기" }));
     expect(screen.getByRole("heading", { name: "도움을 받는 방법은 하나가 아니에요" })).toHaveFocus();
+  });
+
+  it("그림을 바꾸면 새 그림 설명을 바로 볼 수 있게 제목에 초점을 옮긴다", async () => {
+    const user = userEvent.setup();
+    render(<TheaterApp />);
+
+    await user.click(screen.getByRole("button", { name: "극장 안내 보기" }));
+    await user.click(screen.getByRole("button", { name: "첫 장면 보기" }));
+    await user.click(screen.getByRole("button", { name: "다음 그림" }));
+
+    expect(screen.getByRole("heading", { name: "내 생각도 들을 차례예요" })).toHaveFocus();
+    expect(screen.getByLabelText("2개 그림 중 2번째")).toBeInTheDocument();
+  });
+
+  it("권리 피드백을 자연스러운 목록으로 보여 준다", async () => {
+    const user = userEvent.setup();
+    render(<TheaterApp />);
+
+    await openFirstRightsScreen(user);
+    await user.click(screen.getByRole("button", { name: /내 생각을 말할 기회/ }));
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "이 장면에서는 다음을 함께 지켜요: 내 마음과 이름 지키기, 내 생각을 말할 기회.",
+    );
+    expect(screen.getByRole("status")).not.toHaveTextContent("지키기과");
   });
 
   it("5개 장면을 끝내면 축하 모달에서 처음부터 다시 시작할 수 있다", async () => {

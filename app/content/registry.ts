@@ -106,6 +106,12 @@ export const sources = [
 
 export const updates = [
   {
+    version: "0.4.3",
+    date: "2026-09-02",
+    title: "그림 전환·권리 안내·브라우저 탭 다듬기",
+    detail: "다음 그림을 누르면 새 그림이 바로 보이고, 권리 안내 문장과 브라우저 탭 아이콘을 더 읽기 쉽게 다듬었어요.",
+  },
+  {
     version: "0.4.2",
     date: "2026-08-16",
     title: "5단계 완료 축하 모달 추가",

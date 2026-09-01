@@ -93,9 +93,15 @@ export function TheaterApp() {
     if (!heading) return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, [sceneIndex, screen]);
+    const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    scrollToTop();
+    const frame = window.requestAnimationFrame(scrollToTop);
+    const timeout = window.setTimeout(scrollToTop, 0);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
+  }, [panelIndex, sceneIndex, screen]);
 
   function resetSceneChoices() {
     setPanelIndex(0);
@@ -242,7 +248,7 @@ export function TheaterApp() {
             </div>
             {selectedRights.length > 0 && (
               <div className="kind-feedback" role="status">
-                <strong>좋은 생각이에요.</strong> 이 장면에서는 {rights.filter((right) => scene.rightIds.includes(right.id)).map((right) => right.label).join("과 ")}도 함께 지켜져야 해요.
+                <strong>좋은 생각이에요.</strong> 이 장면에서는 다음을 함께 지켜요: {rights.filter((right) => scene.rightIds.includes(right.id)).map((right) => right.label).join(", ")}.
               </div>
             )}
             <div className="navigation-row">

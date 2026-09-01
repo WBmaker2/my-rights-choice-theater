@@ -27,7 +27,7 @@ export function SceneStage({ scene, panelIndex, onPrevious, onNext, onContinue }
           {panel.dialogue && <blockquote>“{panel.dialogue}”</blockquote>}
         </div>
       </div>
-      <div className="panel-dots" aria-label={`${scene.panels.length}개 장면 중 ${panelIndex + 1}번째`}>
+      <div className="panel-dots" aria-label={`${scene.panels.length}개 그림 중 ${panelIndex + 1}번째`}>
         {scene.panels.map((item, index) => (
           <span key={item.id} className={index === panelIndex ? "dot dot-active" : "dot"} />
         ))}
