@@ -45,7 +45,7 @@ fallback-reason=앞선 ui-ux-pro-max가 runtime-available이 아니어서 design
 
 ## 브라우저 재검증 증거
 
-모든 결과는 2026-09-02, 로컬 `http://localhost:3002/`에서 Playwright로 관찰했습니다. 공개 URL은 직전 배포본 기준선으로 별도 확인했습니다.
+모든 결과는 2026-09-02, 로컬 `http://localhost:3002/`와 최신 공개 URL에서 Playwright로 관찰했습니다. 공개 검증은 커밋 `eb583265`의 Pages 배포 완료 후 수행했습니다.
 
 ### 패널 전환(P1) 재검증
 
@@ -130,4 +130,4 @@ fallback-reason=앞선 ui-ux-pro-max가 runtime-available이 아니어서 design
 
 - 실제 초등학생을 모집한 사용성 연구나 교사 수업 관찰은 하지 않았습니다. 다음 릴리스 전에 교사 1명과 초1–2 어린이 1–2명의 짧은 읽기·버튼 예측 검토를 권합니다.
 - 교사용 출처 모달은 학생 화면이 아니지만 문장이 길어 수업 전 교사 검토에서 더 짧게 나눌 여지가 있습니다(P3 후속).
-- 이번 턴은 로컬 코드·정적 빌드 검증까지만 진행했으며 커밋·푸시·배포는 요청하지 않아 실행하지 않았습니다. 공개 결과 확인 링크는 직전 배포 주소입니다: [HVC에서 결과 확인](https://wbmaker2.github.io/my-rights-choice-theater/).
+- 커밋 `eb5832651d4bc65a45613ae9293cd2f427a61f45`를 `main`에 푸시했고, GitHub Actions 배포 run `33571766180`이 성공했습니다. 최신 공개 결과는 [HVC에서 결과 확인](https://wbmaker2.github.io/my-rights-choice-theater/)에서 확인할 수 있습니다.

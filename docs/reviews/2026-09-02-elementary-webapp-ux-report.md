@@ -82,6 +82,6 @@ git diff --check                     # pass
 
 ## 공개 링크와 남은 범위
 
-이번 턴은 커밋·푸시·배포를 요청받지 않아 로컬 구현·검증에서 멈췄습니다. 현재 공개 결과 확인 주소(직전 배포본)는 [내 권리 선택 극장 GitHub Pages](https://wbmaker2.github.io/my-rights-choice-theater/)이며, 새 코드의 공개 반영은 별도 릴리스 게이트에서 진행해야 합니다.
+커밋 `eb5832651d4bc65a45613ae9293cd2f427a61f45`를 `main`에 푸시했고, GitHub Actions 배포 run `33571766180`이 성공했습니다. 최신 공개 결과는 [내 권리 선택 극장 GitHub Pages](https://wbmaker2.github.io/my-rights-choice-theater/)에서 확인할 수 있습니다.
 
 다음 권장 행동은 교사 1명과 초1–2 학생 1–2명의 문장 재진술·버튼 결과 예측을 짧게 확인한 뒤, 필요하면 교사용 안내 문장을 P3로 나누는 것입니다.
