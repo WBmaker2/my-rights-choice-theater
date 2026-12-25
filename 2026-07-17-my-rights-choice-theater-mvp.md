@@ -126,7 +126,7 @@
 | 항목 | 결정 |
 |---|---|
 | 앱 이름 | 내 권리 선택 극장 |
-| 계획 저장소 | `/Users/kimhongnyeon/Dev/codex/my-rights-choice-theater` |
+| 계획 저장소 | `~/Dev/codex/my-rights-choice-theater` |
 | 주 대상 | 초등 1~2학년, 바른 생활·국어 연계 활동 |
 | 1회 활동 시간 | 12~18분 |
 | 운영 방식 | 개인 또는 교사가 함께 읽는 1기기 활동 |

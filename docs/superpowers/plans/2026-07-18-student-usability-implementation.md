@@ -297,7 +297,7 @@ git commit -m "feat: simplify student learning flow"
 
 - [ ] **Step 3: Sites 배포 아카이브 생성**
 
-Run: `/Users/kimhongnyeon/.codex/plugins/cache/openai-bundled/sites/0.1.30/scripts/package-site.sh /Users/kimhongnyeon/Dev/codex/my-rights-choice-theater /tmp/my-rights-choice-theater-v0.3.0.tar.gz`
+Run: `~/.codex/plugins/cache/openai-bundled/sites/0.1.30/scripts/package-site.sh ~/Dev/codex/my-rights-choice-theater /tmp/my-rights-choice-theater-v0.3.0.tar.gz`
 
 Expected: `dist/server/index.js`, 정적 자산, `dist/.openai/hosting.json`을 포함한 아카이브 생성
 
